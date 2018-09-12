@@ -2,5 +2,9 @@
 
 ### Getting Started
 
-- [Quick Start](QuickStart)
+You should first read the [Quick Start](QuickStart) wiki article.
+
+### Bug Reports
+
+Please submit the [Issues](https://github.com/WizTonE/Ancestor/issues).
 
