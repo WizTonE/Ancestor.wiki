@@ -71,7 +71,7 @@ var res = dao.Update(newModel, updateModel);
 var res = dao.Delete(new Member { MID = "49" });
 ```
 
-## StoreProcedule/Function/Package
+### StoreProcedule/Function/Package
 
 執行 `StoreProcedule` / `Function` / `Package` 是透過 `ExecuteStoredProcedure()` 來執行
 
