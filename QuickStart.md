@@ -37,7 +37,7 @@ var dao = factory.GetDataAccessObjectFactory();
 
 在 `IDataAccessObject` 中大致上都有對應的語法可以操作，執行的結果會回傳 `AncesotrResult` 物件
 
-### 曾刪改查
+### 增刪改查
 
 Ancestor的查詢是透過 `Query()` 語法，有SQLString、Model與Lambda三種查詢方式
 
