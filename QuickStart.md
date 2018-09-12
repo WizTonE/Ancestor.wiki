@@ -71,16 +71,16 @@ var res = dao.Update(newModel, updateModel);
 var res = dao.Delete(new Member { MID = "49" });
 ```
 
-### StoreProcedule/Function/Package
+### StoreProcedure/Function/Package
 
-執行 `StoreProcedule` / `Function` / `Package` 是透過 `ExecuteStoredProcedure()` 來執行
+執行 `StoreProcedure` / `Function` / `Package` 是透過 `ExecuteStoredProcedure()` 來執行
 
 ```cs
 var parameters = new List<DBParameter> 
 {
     ...
 };
-var res = dao.ExecuteStoredProcedure("PACKAGE.STOREPROCEDULE_NAME", isBindByName, parameters);
+var res = dao.ExecuteStoredProcedure("PACKAGE.STOREPROCEDURE_NAME", isBindByName, parameters);
 ```
 
 如果是執行Function，則需要多放入一個 `DBParameter { ParameterDirection = ParameterDirection.ReturnValue }` 參數來接回傳值
