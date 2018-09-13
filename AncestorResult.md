@@ -20,12 +20,12 @@ if( !res.IsSuccess ) //執行錯誤
 if( !res.EffectRows != 1) //非預期資料影響數
     Console.WriteLine("Not except result.")
 
-//Rollback
+//If error, rollback
 ```
 
 查詢的回傳結果可能位在 `DataList` 或是 `ReturnDataTable` 屬性之中，應統一使用 `ResultList<TModel>` 來轉換為 `List<TModel>`
 
 ```cs
-List<<Member> list = res.ResultList<Member>(); 
+List<Member> list = res.ResultList<Member>(); 
 ```
 
