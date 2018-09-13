@@ -85,8 +85,8 @@ var res = dao.Query<Member>(r => r.MID == "49", r => new { r.NAME, r.AGE });
 // FROM Member, Order 
 // WHERE Member.MID = Order.MID AND MID = :MID
 var res = dao.Query<Member, Order>(
-(m, o) => m.MID == o.MID && && m.MID == "49", 
-(m, o) => new { m.NAME });
+    (m, o) => m.MID == o.MID && && m.MID == "49", 
+    (m, o) => new { m.NAME });
 ```
 
 如果想要抓出該表的所有欄位，則在 ``selector`` 的地方回傳 ``new[] { var.SelectAll() }``
