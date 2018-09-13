@@ -23,9 +23,9 @@ Ancestor使用 `DBObject` 建立連線資訊，並透過 `DAOFactory` 產生 `ID
 //建立連線
 var dbObject = new DBOBject
 {
-ID = "", /* 連線ID */
-Password = "", /* 連線密碼 */
-Node = "", /* 連線Node */
+    ID = "", /* 連線ID */
+    Password = "", /* 連線密碼 */
+    Node = "", /* 連線Node */
 };
 
 //透過Factory取得DAO物件
