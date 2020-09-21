@@ -26,7 +26,7 @@ var members = res.ResultList<Member>();
 
 系統預設編碼使用Big5(950)，如果需要其他編碼，可以在 `HardwordAttribute` 後方加入codePage參數來指定
 ```cs
-  [Hardword(950)]
+  [Hardword("GB2312")]
   public string Name { get; set; }
 ```
 
