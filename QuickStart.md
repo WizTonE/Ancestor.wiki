@@ -113,3 +113,6 @@ List<Member> memberList = res.ResultList<Member>();
 ```
 
 詳細請參考 [回傳結果](AncestorResult)
+
+## 難字轉換
+請參考 [難字](Hardword)
