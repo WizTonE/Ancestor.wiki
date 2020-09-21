@@ -7,7 +7,7 @@ Ancestor分為 `Ancestor.Core` 與 `Ancestor.DataAccess` 兩個專案
   - 包含 `IDataAccessObject` DAO介面與Oracle、MSSQL、MySQL三種DAO的實作
   - 包含部分語法工具如 `Between()` 、 `NotNull()` 等
 
-目前的DataAccess版本需要引用 `MySQL.dll` 與 `Oracle.DataAccess.dll` ，若無GAC則需要放置於同目錄下
+
 
 ## 事前準備
 
