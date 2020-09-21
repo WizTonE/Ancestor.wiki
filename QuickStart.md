@@ -25,7 +25,7 @@ var dbObject = new DBObject
 {
     ID = "", /* 連線ID */
     Password = "", /* 連線密碼 */
-    Node = "", /* 連線Node */
+    Node = "", /* 連線DataSource */
 };
 
 //透過Factory取得DAO物件
