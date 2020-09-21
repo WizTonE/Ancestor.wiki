@@ -71,6 +71,16 @@ var res = dao.Update(newModel, updateModel);
 var res = dao.Delete(new Member { MID = "49" });
 ```
 
+Insert、Delete、Update都可以再接RealType(Type)或RealName(string)，表示實際要新增(刪除修改)的對象名稱
+
+```cs
+// INSERT MEMBER2 (MID) VALUES ('49');
+var res = dao.Insert(new Member { MID = "49"}, "Member2");
+
+// UPDATE MEMBER2 SET NAME = 'Alice' WHERE MID = '49'
+var res2 = dao.Update(new Member { Name = "Alice" }, new Member { MID = "49" }, typeof(Member2));
+```
+
 ### StoreProcedure/Function/Package
 
 執行 `StoreProcedure` / `Function` / `Package` 是透過 `ExecuteStoredProcedure()` 來執行
