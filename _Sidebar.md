@@ -3,3 +3,5 @@
 * CRUD
   + [Query](Query)
   + [Result](AncestorResult)
+* Others
+  + [Hardword](Hardword)
