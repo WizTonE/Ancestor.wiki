@@ -153,3 +153,5 @@ var res = dao.Query<ExtMember, Order>(
     (m, o) => new { m.NAME },
     typeof(Member), typeof(Order));
 ```
+
+此外Type也可以用string取代，但就不會使用Hardword等特性
