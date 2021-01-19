@@ -26,6 +26,8 @@ var dbObject = new DBObject
     ID = "", /* 連線ID */
     Password = "", /* 連線密碼 */
     Node = "", /* 連線DataSource */
+    ConnectedMode = DBObject.Mode.TNSNAME, /* 連線方式(Direct|DSN|TNSNAME) */
+    DataBaseType =  DBObject.DataBase.Oracle, /* 資料庫類別 */
 };
 
 //透過Factory取得DAO物件
