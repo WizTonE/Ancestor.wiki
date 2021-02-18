@@ -5,3 +5,4 @@
   + [Result](AncestorResult)
 * Others
   + [Hardword](Hardword)
+  + [LazyPassword](LazyPassword)
