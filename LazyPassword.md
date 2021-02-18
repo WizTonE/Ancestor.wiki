@@ -31,6 +31,12 @@ var dbObject = new DBOBject
 ```
 系統會自動找尋`AppConfig.appSettings`中 `LZPW_USERID` 的值作為SecretKey
 
+## SecretKeyNode
+
+系統要查詢的ConnectionString名稱，於AppConfig.ConnectionStrings中設定
+
+會使用 FGET_USER_PASSWORD 作為查詢函式，回傳String作為連線密碼使用
+
 ## 備註
 
 可於各別 `DBObject` 中設定 `LazyPasswordSecretKey` 與 `LazyPasswordSecretKeyNode`，或於全域設定中進行設定
