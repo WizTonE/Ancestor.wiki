@@ -61,7 +61,7 @@ var dao = new DAOFactory(dbObject).GetDataAccessObjectFactory();
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
   <appSettings>
-    <add key="LZPW_TESTUSR" value="54A47E97B9F6726C2739737E5B40B5E47D1025A9CD790FACC2EFF783B7473506" />
+    <add key="LZPW_TESTUSR" value="xxxx" />
     <add key="ancestor.option.lzpw.prefix" value="LZPW_" />
     <add key="ancestor.option.lzpw.node" value="dynamic_password_node" />
   </appSettings>
