@@ -10,18 +10,39 @@ dbObject.LazyPasswordSecretKeyNode = ""; // 動態密碼解析使用連線字串
 ```
 動態解析密碼會使用到SecretKey與SecretKeyNode，需要進行設定，或是在GlobalOption進行全域設定
 
+## IsLazyPassword
 
+設定是否要啟動LazyPassword功能
+
+DBObject.IsLazyPassword (nullable bool) 如果為 `null`，系統會參考 `Ancestor.Core.AncestorGlobalOption.GlobalLazyPassword` 屬性來決定是否要開啟此功能
+
+`Ancestor.Core.AncestorGlobalOption.GlobalLazyPassword` 也可以透過.Config來設定，Key為`ancestor.option.lzpw.enable`
+
+```xml
+<appSettings>
+    <add key="ancestor.option.lzpw.enable" value="true" />    
+</appSettings>
+```
 
 ## SecretKey
 
-除了直接設定之外，系統會自動解析`AppConfig.appSettings`裡面符合Pattern的設定值
+除了直接設定之外，系統會自動解析appSettings裡面符合Pattern的設定值
 
-會搭配 `Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretPrefix` 屬性值
+會搭配 `Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyPrefix` 屬性值來搜尋
 
 例如:
+- Config
+```xml
+<appSettings>
+    <add key="LZPW_USERID" value="secret_key_here" />       
+</appSettings>
+```
+
+
+- 程式碼
 ```cs
 // 設定值
-Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretPrefix = "LZPW_"; // 前輟詞，預設為LZPW_
+Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyPrefix = "LZPW_"; // 前輟詞，預設為LZPW_
 
 // 宣告DBObject
 // 但不給予SecretKey值
@@ -34,11 +55,65 @@ var dbObject = new DBOBject
 ```
 系統會自動找尋`AppConfig.appSettings`中 `LZPW_USERID` 的值作為SecretKey
 
+`Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyPrefix ` 也可以透過.Config來設定，Key為ancestor.option.lzpw.prefix
+
+```xml
+<appSettings>
+    <add key="ancestor.option.lzpw.prefix" value="LZPW_" />    
+</appSettings>
+```
+
 ## SecretKeyNode
 
-系統要查詢的ConnectionString名稱，於AppConfig.ConnectionStrings中設定
+除了直接設定之外，系統會自動解析appSettings裡面符合Pattern的設定值
 
-會使用 FGET_USER_PASSWORD 作為查詢函式，回傳String作為連線密碼使用
+會搭配 `Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNodePrefix` 屬性值來搜尋
+
+都找不到時會使用預設的 `Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNode` 屬性值
+
+例如:
+
+- Config
+```xml
+<appSettings>
+    <add key="LZPWN_USERID" value="node_for_userid" />       
+</appSettings>
+```
+
+
+- 程式碼
+```cs
+// 設定值
+Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNodePrefix = "LZPWN_"; // 前輟詞，預設為LZPWN_
+Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNode = "lzpwNode";  // 預設node
+
+// 宣告DBObject
+// 但不給予SecretKeyNode值
+var dbObject = new DBOBject 
+{
+  ID = "USERID",
+  IsLazyPassword = true,
+  Node = "DSN",
+}
+```
+系統會自動找尋appSettings中 `LZPWN_USERID` 的值作為SecretKeyNode
+
+如果沒有找到時會使用`Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNode`的值
+
+搜尋順序為:
+1. DBObject.LazyPasswordSecretKeyNode
+2. Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNodePrefix + DBObject.ID
+3. Ancestor.Core.AncestorGlobalOption.LazyPasswordSecretKeyNode
+
+
+也可以透過.Config來設定，Key為`ancestor.option.lzpw.node.prefix`跟`ancestor.option.lzpw.node`
+
+```xml
+<appSettings>
+    <add key="ancestor.option.lzpw.node.prefix" value="LZPWN_" />    
+    <add key="ancestor.option.lzpw.node" value="lzpwNode" /> 
+</appSettings>
+```
 
 ## Sample
 
@@ -62,8 +137,11 @@ var dao = new DAOFactory(dbObject).GetDataAccessObjectFactory();
 <configuration>
   <appSettings>
     <add key="LZPW_TESTUSR" value="xxxx" />
+    <add key="LZPWN_TESTUSR" value="xxxx" />
+    <add key="ancestor.option.lzpw.enable" value="true" />
     <add key="ancestor.option.lzpw.prefix" value="LZPW_" />
-    <add key="ancestor.option.lzpw.node" value="dynamic_password_node" />
+    <add key="ancestor.option.lzpw.node.prefix" value="LZPWN_" />
+    <add key="ancestor.option.lzpw.node" value="pwd_node" />
   </appSettings>
 
 ```
@@ -73,7 +151,6 @@ var dao = new DAOFactory(dbObject).GetDataAccessObjectFactory();
 var dbObject = new DBObject 
 {
   ID = "TESTUSR",
-  IsLazyPassword = true,  
   Node = "dsn",
 };
 var dao = new DAOFactory(dbObject).GetDataAccessObjectFactory();
