@@ -1,14 +1,19 @@
 # LazyPassword
 
-於v1.4.10提供動態密碼解析功能
+於v1.4.10開始提供動態密碼解析功能
 
 在 `DBObject` 新增下列屬性
 ```cs
 dbObject.IsLazyPassword = true; // 啟動動態密碼解析
 dbObject.LazyPasswordSecretKey = ""; // 動態密碼解析使用金鑰 (與ID配對)
 dbObject.LazyPasswordSecretKeyNode = ""; // 動態密碼解析使用連線字串名稱 (與AppConfig.ConnectionStrings搭配)
+dbObject.LazyPasswordDataSource = ""; // 動態密碼解析使用連線字串的資料來源名稱
+dbObject.LazyPasswordConnectionString = ""; // 動態密碼解析使用的連線字串
 ```
-動態解析密碼會使用到SecretKey與SecretKeyNode，需要進行設定，或是在GlobalOption進行全域設定
+動態解析密碼會使用到 `SecretKey`(金鑰) 與 連線主機，可以從以下方式則一進行設定:
+- DBObject 
+- AncestorGlobalOption
+- app.config (web.config)
 
 ## IsLazyPassword
 
@@ -112,6 +117,26 @@ var dbObject = new DBOBject
 <appSettings>
     <add key="ancestor.option.lzpw.node.prefix" value="LZPWN_" />    
     <add key="ancestor.option.lzpw.node" value="lzpwNode" /> 
+</appSettings>
+```
+
+## LazyPasswordConnectionString 與 LazyPasswordDataSource
+於 `1.4.13.0` 之後提供
+
+可以指定取得密碼的對象主機
+
+`LazyPasswordConnectionString`的優先度會比`LazyPasswordDataSource`來的高
+
+例如指定`LazyPasswordConnectionString`，則會從該ConnectionString產生連線並取得密碼
+
+如果指定`LazyPasswordDataSource`，則會先查詢出 `SecretKeyNode`後，替換掉其中的DataSourceName
+
+
+除了`AncestorGlobalOption`皆有Global設定外，也可以從`app.config`來設定
+```xml
+<appSettings>
+    <add key="ancestor.option.lzpw.dsn" value="{NewDataSource}" />    
+    <add key="ancestor.option.lzpw.connstr" value="{NewConnectionString}" /> 
 </appSettings>
 ```
 
