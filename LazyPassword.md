@@ -135,8 +135,8 @@ var dbObject = new DBOBject
 除了`AncestorGlobalOption`皆有Global設定外，也可以從`app.config`來設定
 ```xml
 <appSettings>
-    <add key="ancestor.option.lzpw.dsn" value="{NewDataSource}" />    
-    <add key="ancestor.option.lzpw.connstr" value="{NewConnectionString}" /> 
+    <add key="ancestor.option.lzpw.node.dsn" value="{NewDataSource}" />    
+    <add key="ancestor.option.lzpw.node.connstr" value="{NewConnectionString}" /> 
 </appSettings>
 ```
 
